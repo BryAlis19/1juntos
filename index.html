@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Lirio Realista Animado</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #000;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        font-family: Arial;
+    }
+
+    /* Luciérnagas */
+    .luci {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #ffd070;
+        border-radius: 50%;
+        animation: luciAnim 3s infinite alternate;
+    }
+
+    @keyframes luciAnim {
+        from { opacity: 0.2; }
+        to { opacity: 1; }
+    }
+
+    /* Texto oculto */
+    #mensaje {
+        color: white;
+        opacity: 0;
+        transition: 2s ease;
+        font-size: 22px;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    /* Pétalos cayendo */
+    .petalo {
+        position: fixed;
+        top: -100px; /* SIEMPRE ARRIBA DE LA PANTALLA */
+        width: 20px;
+        height: 30px;
+        background: white;
+        border-radius: 70% 40% 70% 40%;
+        opacity: 0.9;
+        animation: caer 5s linear forwards;
+        pointer-events: none;
+        z-index: 9999;
+    }
+
+    @keyframes caer {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* Flores violetas subiendo */
+    .florUp {
+        position: fixed;
+        bottom: -60px;     /* Siempre abajo */
+        width: 35px;
+        height: 35px;
+        background: #b44bff;
+        border-radius: 50% 60% 50% 60%;
+        opacity: 0.95;
+        animation: subir 4s ease-out forwards;
+        pointer-events: none;
+        z-index: 9999;
+    }
+
+    @keyframes subir {
+        to {
+            transform: translateY(-110vh) scale(1.4) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Luciérnagas -->
+<script>
+for (let i = 0; i < 20; i++) {
+    let l = document.createElement("div");
+    l.classList.add("luci");
+    l.style.left = Math.random()*100 + "vw";
+    l.style.top  = Math.random()*100 + "vh";
+    l.style.animationDuration = (2 + Math.random()*3) + "s";
+    document.body.appendChild(l);
+}
+</script>
+
+<!-- LIRIO REALISTA -->
+<svg id="lirio" width="280" height="350" viewBox="0 0 280 350" style="cursor:pointer">
+
+    <defs>
+        <linearGradient id="petaloGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#e8e8e8"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Tallo -->
+    <rect x="135" y="180" width="10" height="160" fill="#3a8c3a" rx="5"/>
+
+    <!-- Hojas -->
+    <ellipse cx="110" cy="240" rx="45" ry="25" fill="#3da63d"/>
+    <ellipse cx="170" cy="240" rx="45" ry="25" fill="#3da63d"/>
+
+    <!-- Pétalos grandes -->
+    <path id="petalo1" d="M140 150 Q200 120 180 40 Q140 80 140 150" fill="url(#petaloGrad)"/>
+    <path id="petalo2" d="M140 150 Q80 120 100 40 Q140 80 140 150" fill="url(#petaloGrad)"/>
+    <path id="petalo3" d="M140 150 Q200 180 220 110 Q180 110 140 150" fill="url(#petaloGrad)"/>
+    <path id="petalo4" d="M140 150 Q80 180 60 110 Q100 110 140 150" fill="url(#petaloGrad)"/>
+
+    <!-- Centro -->
+    <circle cx="140" cy="150" r="14" fill="#fff5d1"/>
+
+    <!-- Estambres -->
+    <line x1="140" y1="150" x2="140" y2="110" stroke="#ffb300" stroke-width="4"/>
+    <circle cx="140" cy="108" r="7" fill="#ffb300"/>
+
+    <line x1="140" y1="150" x2="165" y2="120" stroke="#ffb300" stroke-width="4"/>
+    <circle cx="167" cy="118" r="7" fill="#ffb300"/>
+
+    <line x1="140" y1="150" x2="115" y2="120" stroke="#ffb300" stroke-width="4"/>
+    <circle cx="113" cy="118" r="7" fill="#ffb300"/>
+
+</svg>
+
+<div id="mensaje">❤️Mi amorcito hoy cumplimos un añito juntos y apesar de no poder darte unas flores te ofrezco este lirio programado que nunca se marchitara y que se vera cada que quieras, TE AMO❤️</div>
+
+<script>
+let abierto = false;
+const msg = document.getElementById("mensaje");
+
+
+function soltarPetalos() {
+    for (let i = 0; i < 30; i++) {
+        let p = document.createElement("div");
+        p.className = "petalo";
+
+        p.style.left = Math.random()*100 + "vw";
+        p.style.animationDuration = (3 + Math.random()*2) + "s";
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 6000);
+    }
+}
+
+
+function subirFlores() {
+    for (let i = 0; i < 18; i++) {
+        let f = document.createElement("div");
+        f.className = "florUp";
+
+        f.style.left = Math.random()*100 + "vw";
+        f.style.animationDuration = (3 + Math.random()*3) + "s";
+
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 7000);
+    }
+}
+document.getElementById("lirio").onclick = () => {
+    if (abierto) return;
+    abierto = true;
+
+    
+    document.getElementById("petalo1").animate([
+        { transform:"rotate(0deg)", transformOrigin:"bottom center" },
+        { transform:"rotate(-40deg)", transformOrigin:"bottom center" }
+    ], { duration:1500, fill:"forwards" });
+
+    document.getElementById("petalo2").animate([
+        { transform:"rotate(0deg)", transformOrigin:"bottom center" },
+        { transform:"rotate(40deg)", transformOrigin:"bottom center" }
+    ], { duration:1500, fill:"forwards" });
+
+    document.getElementById("petalo3").animate([
+        { transform:"rotate(0deg)", transformOrigin:"top left" },
+        { transform:"rotate(-35deg)", transformOrigin:"top left" }
+    ], { duration:1500, fill:"forwards" });
+
+    document.getElementById("petalo4").animate([
+        { transform:"rotate(0deg)", transformOrigin:"top right" },
+        { transform:"rotate(35deg)", transformOrigin:"top right" }
+    ], { duration:1500, fill:"forwards" });
+
+    
+    msg.style.opacity = 1;
+
+
+    soltarPetalos();   
+    subirFlores();     
+};
+</script>
+
+</body>
+</html>
